@@ -18,22 +18,27 @@
     a.addEventListener('click', function () { menu.classList.remove('ouvert'); document.body.style.overflow = ''; });
   });
 
-  // Vidéos : source chargée et lecture seulement quand elles sont à l'écran (modèle Cutlab : muted loop playsinline)
-  var videos = document.querySelectorAll('video[data-src]');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entrees) {
-      entrees.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) {
-          if (!v.src) { v.src = v.getAttribute('data-src'); }
-          if (!reduit) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        } else if (!v.paused) { v.pause(); }
-      });
-    }, { rootMargin: '200px 0px', threshold: 0.15 });
-    videos.forEach(function (v) { io.observe(v); });
-  } else {
-    videos.forEach(function (v) { v.src = v.getAttribute('data-src'); });
+  // Vidéos : boucles muettes lancées quand elles arrivent à l'écran (modèle Cutlab : muted loop playsinline).
+  // Badr 01/12 : elles doivent démarrer sur téléphone, même avec « Réduire les animations » (iPhone).
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
+  function prete(v) {
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+    if (!v.getAttribute('src') && v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.load(); }
   }
+  function lire(v) { prete(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function visible(v) { var r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < (window.innerHeight || 800) && r.width > 0; }
+  if (capture) { videos.forEach(prete); }
+  else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) { if (e.isIntersecting) lire(e.target); else if (!e.target.paused) e.target.pause(); });
+    }, { rootMargin: '200px 0px', threshold: 0.1 });
+    videos.forEach(function (v) { io.observe(v); });
+  } else { videos.forEach(lire); }
+  // iPhone en mode économie d'énergie : la lecture automatique est bloquée jusqu'au premier geste.
+  ['touchstart', 'click', 'scroll'].forEach(function (ev) {
+    window.addEventListener(ev, function () { videos.forEach(function (v) { if (v.paused && visible(v)) lire(v); }); }, { passive: true });
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) videos.forEach(function (v) { if (v.paused && visible(v)) lire(v); }); });
 
   // Apparitions au défilement
   var apps = document.querySelectorAll('.app');
