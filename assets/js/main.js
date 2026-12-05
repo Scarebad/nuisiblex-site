@@ -57,6 +57,25 @@
     });
   });
 
+  // Formulaire en ligne (version Hostinger) : envoi à /envoyer.php, sans quitter la page
+  document.querySelectorAll('form[data-envoi]').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      if (!window.fetch || !window.FormData) return; // sans JavaScript moderne : envoi classique, puis page /merci/
+      ev.preventDefault();
+      var bouton = f.querySelector('[type="submit"]'), ok = f.querySelector('.ok'), err = f.querySelector('.erreur');
+      if (bouton) bouton.disabled = true;
+      if (ok) ok.style.display = 'none'; if (err) err.style.display = 'none';
+      fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error('refus'); }); })
+        .then(function () {
+          if (ok) ok.style.display = 'block'; f.reset();
+          if (window.nxSuivi) window.nxSuivi.envoyer('envoi_formulaire', { formulaire: f.getAttribute('data-nom') || 'devis' });
+        })
+        .catch(function () { if (err) err.style.display = 'block'; })
+        .then(function () { if (bouton) bouton.disabled = false; });
+    });
+  });
+
   // Année du pied de page
   var an = document.querySelector('[data-annee]'); if (an) an.textContent = new Date().getFullYear();
 })();

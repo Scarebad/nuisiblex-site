@@ -8,11 +8,15 @@
 <meta name="robots" content="noindex,nofollow"><!-- MAQUETTE : à retirer à la mise en ligne -->
 <link rel="canonical" href="https://nuisiblex.be/photo/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nuisiblex.be/photo/">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:site_name" content="Nuisiblex">
 <meta property="og:title" content="Rats, souris, cafards ? Envoyez une photo | Nuisiblex">
 <meta property="og:description" content="Envoyez une photo sur WhatsApp ou appelez le 0491 87 86 48 : Nuisiblex identifie le nuisible et vous fait un devis gratuit. Bruxelles et toute la Wallonie.">
 <meta property="og:image" content="https://nuisiblex.be/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="assets/logo/icone-64.png?v=6bf70cf6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +25,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
-<link rel="stylesheet" href="assets/css/style.css?v=9b97d900">
+<link rel="stylesheet" href="assets/css/style.css?v=4f146370">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"PestControlService","@id":"https://nuisiblex.be/#entreprise","name":"Nuisiblex","url":"https://nuisiblex.be/","telephone":"+32491878648","logo":"https://nuisiblex.be/assets/logo/icone.png","image":"https://nuisiblex.be/assets/img/partage.jpg","description":"Dératisation, désourisation et désinsectisation à Bruxelles et dans toute la Wallonie : rats, souris, cafards, punaises de lit. Devis gratuit.","address":{"@type":"PostalAddress","addressCountry":"BE"},"areaServed":["Bruxelles","Brabant wallon","Nivelles","Waterloo","Braine-l'Alleud","Charleroi","La Louvière","Mons","Namur","Wallonie"]}
+{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://nuisiblex.be/#entreprise","name":"Nuisiblex","url":"https://nuisiblex.be/","telephone":"+32491878648","email":"contact.nuisiblex@gmail.com","logo":"https://nuisiblex.be/assets/logo/icone.png","image":"https://nuisiblex.be/assets/img/partage.jpg","description":"Dératisation, désourisation et désinsectisation à Bruxelles et dans toute la Wallonie : rats, souris, cafards, punaises de lit. Devis gratuit.","address":{"@type":"PostalAddress","addressCountry":"BE"},"areaServed":[{"@type":"City","name":"Bruxelles"},{"@type":"AdministrativeArea","name":"Brabant wallon"},{"@type":"City","name":"Nivelles"},{"@type":"City","name":"Waterloo"},{"@type":"City","name":"Braine-l'Alleud"},{"@type":"City","name":"Charleroi"},{"@type":"City","name":"La Louvière"},{"@type":"City","name":"Mons"},{"@type":"City","name":"Namur"},{"@type":"AdministrativeArea","name":"Wallonie"}],"knowsAbout":["Dératisation","Désourisation","Désinsectisation","Punaises de lit"]}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien ça coûte ?", "acceptedAnswer": {"@type": "Answer", "text": "Le prix dépend du nuisible, de la surface et du niveau d'infestation. Le devis est gratuit et sans engagement. Aucune intervention n'est lancée sans votre accord."}}, {"@type": "Question", "name": "C'est dangereux pour mes enfants ou mes animaux ?", "acceptedAnswer": {"@type": "Answer", "text": "Les appâts sont placés dans des postes fermés et sécurisés, hors de portée des enfants et des animaux. Les consignes à respecter vous sont expliquées."}}, {"@type": "Question", "name": "Les voisins vont-ils le voir ?", "acceptedAnswer": {"@type": "Answer", "text": "Les interventions sont discrètes. Aucune mention visible n'est affichée sur place si vous le souhaitez."}}, {"@type": "Question", "name": "Vous travaillez aussi pour les restaurants et les syndics ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Restaurants, commerces alimentaires et syndics peuvent mettre en place un contrat de suivi, avec passages planifiés et rapports d'intervention."}}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -115,9 +120,11 @@
     <a class="btn btn-ligne" data-ou="diagnostic" href="tel:+32491878648"><svg><use href="#i-tel"/></svg>Ou appeler le 0491 87 86 48</a>
     <form class="diag-rappel" data-maquette data-nom="rappel_diagnostic">
       <label for="diag-tel">Ou laissez votre numéro, on vous rappelle&nbsp;:</label>
-      <div><input id="diag-tel" type="tel" required autocomplete="tel" placeholder="04xx xx xx xx"><button class="btn btn-sombre" type="submit">Être rappelé</button></div>
+      <div><input id="diag-tel" name="telephone" type="tel" required minlength="8" maxlength="30" autocomplete="tel" placeholder="04xx xx xx xx"><button class="btn btn-sombre" type="submit">Être rappelé</button></div>
       <input type="hidden" name="diagnostic">
-      <p class="ok">Maquette : la demande n'est pas envoyée.</p>
+      <div class="pot" aria-hidden="true"><label for="diag-site">Ne pas remplir</label><input id="diag-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <p class="ok" role="status">Maquette : la demande n'est pas envoyée.</p>
+      <p class="erreur" role="alert">L'envoi n'a pas abouti. Appelez le <a href="tel:+32491878648">0491 87 86 48</a>.</p>
     </form>
     <button type="button" class="diag-retour" data-retour>Recommencer</button>
   </div>
@@ -185,14 +192,14 @@
 
 <footer class="lp-pied"><div class="wrap">
   <span>© <span data-annee>2026</span> Nuisiblex · Dératisation et désinsectisation · Bruxelles &amp; toute la Wallonie · 0491 87 86 48 · BCE 1042.278.757 · contact.nuisiblex@gmail.com</span>
-  <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-de-confidentialite.html">Confidentialité</a> · <a href="conditions-generales.html">Conditions générales</a></span>
+  <span><a href="mentions-legales.html">Mentions légales</a> · <a href="politique-de-confidentialite.html">Confidentialité</a> · <a href="conditions-generales.html">Conditions générales</a> · <a href="politique-de-cookies.html">Cookies</a><!--GERER-COOKIES--></span>
 </div></footer>
 <div class="barre-mobile">
   <a class="btn btn-rouge" href="tel:+32491878648" data-ou="barre_mobile"><svg><use href="#i-tel"/></svg>Appeler</a>
   <a class="btn btn-wa" href="https://wa.me/32491878648?text=Bonjour%20Nuisiblex%2C%20je%20vous%20envoie%20une%20photo%20pour%20un%20devis." target="_blank" rel="noopener" data-ou="barre_mobile"><svg><use href="#i-wa"/></svg><span class="wa-txt"><span class="l1">Photo</span> <span class="l2">WhatsApp</span></span></a>
 </div>
-<script src="assets/js/suivi.js?v=146a5a1f" defer></script>
+<script src="assets/js/suivi.js?v=35145b8a" defer></script>
 <script src="assets/js/diagnostic.js?v=8de1d421" defer></script>
-<script src="assets/js/main.js?v=ef6acc09" defer></script>
+<script src="assets/js/main.js?v=b4e19aea" defer></script>
 </body>
 </html>

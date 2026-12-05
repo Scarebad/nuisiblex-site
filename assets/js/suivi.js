@@ -37,6 +37,6 @@
       if (!src[k]) return;
       var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = src[k]; f.appendChild(i);
     });
-    f.addEventListener('submit', function () { envoyer('envoi_formulaire', { formulaire: f.getAttribute('data-nom') || 'devis' }); });
+    // l'événement envoi_formulaire part de main.js, une fois la demande réellement reçue (pas au simple clic)
   });
 })();
